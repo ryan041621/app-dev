@@ -5,6 +5,20 @@ from fastapi.staticfiles import StaticFiles
 from fastapi import status
 from schemas import BookCreate, BookResponse, ReviewCreate, ReviewResponse, WeatherResponse
 
+
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+GOOGLE_BOOKS_API_KEY = os.getenv("GOOGLE_BOOKS_API_KEY")
+
+if not GOOGLE_BOOKS_API_KEY:
+    print("경고: GOOGLE_BOOKS_API_KEY가 설정되지 않았습니다. .env 파일을 확인하세요.")
+
+
+
+
 app = FastAPI()
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
@@ -121,37 +135,15 @@ async def slow_block():
 
 # 비동기 방식의 외부 엔드포인트(API)호출 
 import httpx
+from external_api import fetch_weather
 
 @app.get("/weather/raw")
 async def weather_raw():
-    async with httpx.AsyncClient(timeout=5.0) as client:
-        response = await client.get(
-            "https://api.open-meteo.com/v1/forecast",
-            params={
-                "latitude": 36.8,
-                "longitude": 127.1,
-                "current": "temperature_2m",
-            },
-        )
-        return response.json()
+    return await fetch_weather()
 
 # 온도 조회 엔드포인트 구현
 
 # 온도정보 엔드포인트 정의
 @app.get('/weather', response_model=WeatherResponse )
 async def weather(latitude:float=36.8, longitude:float=127.1):
-    async with httpx.AsyncClient(timeout=5.0) as client:
-        response = await client.get(
-            "https://api.open-meteo.com/v1/forecast",
-            params={
-                "latitude": 36.8,
-                "longitude": 127.1,
-                "current": "temperature_2m",
-            },
-        )
-        data = response.json()
-        res = WeatherResponse(latitude=data['latitude'],
-                              logintude=data['longitude'],
-                              temperature=data['current']['temperature_2m'],
-                              time=data['current']['time'])
-        return res
+    return await fetch_weather(latitude, longitude)
