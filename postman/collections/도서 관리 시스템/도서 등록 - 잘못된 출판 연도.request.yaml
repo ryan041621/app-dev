@@ -1,0 +1,24 @@
+$kind: http-request
+url: http://127.0.0.1:8000/books
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "title": "파이썬 API 테스트",
+      "author": "김철수",
+      "year": 1899
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Invalid publication year returns 422", () => {
+        pm.response.to.have.status(422);
+        const errors = pm.response.json().detail;
+        const yearError = errors.some((error) =>
+          error.loc[0] === "body" && error.loc[1] === "year"
+        );
+        pm.expect(yearError).to.equal(true);
+      });
+order: 1000

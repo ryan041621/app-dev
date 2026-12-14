@@ -19,7 +19,6 @@ async def fetch_weather(latitude: float, longitude: float) -> WeatherResponse:
                               temperature=data['current']['temperature_2m'],
                               time=data['current']['time'])
 
-
 import os
 from dotenv import load_dotenv
 
@@ -29,7 +28,6 @@ EXTERNAL_TIMEOUT = float(os.getenv("EXTERNAL_TIMEOUT", "5.0"))
 
 if not GOOGLE_BOOKS_API_KEY:
     print("경고: GOOGLE_BOOKS_API_KEY가 설정되지 않았습니다. .env 파일을 확인하세요.")
-
 
 async def fetch_books(keyword: str, limit: int = 5) -> list[ExternalBook]:
     async with httpx.AsyncClient(timeout=EXTERNAL_TIMEOUT) as client:
@@ -54,9 +52,6 @@ async def fetch_books(keyword: str, limit: int = 5) -> list[ExternalBook]:
 
 import json
 from pathlib import Path
-
-from schemas import ExternalBook
-
 
 def load_fallback_books() -> list[ExternalBook]:
     path = Path(__file__).parent / "sample_books.json"
