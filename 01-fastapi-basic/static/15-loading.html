@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>외부 도서 검색</title></head>
+<body>
+  <h1>외부 도서 검색</h1>
+  <input id="keyword" placeholder="검색어">
+  <button id="btn">검색</button>
+  <p id="status"></p>
+  <ul id="list"></ul>
+
+  <script>
+    const btn = document.getElementById("btn");
+
+    btn.addEventListener("click", async () => {
+      const kw = document.getElementById("keyword").value;
+      const status = document.getElementById("status");
+      const list = document.getElementById("list");
+
+      btn.disabled = true;
+      status.textContent = "검색 중...";
+      list.innerHTML = "";
+
+      try {
+        const res = await fetch("/books/external?keyword=" + encodeURIComponent(kw));
+        const data = await res.json();
+        status.textContent = "결과 " + data.length + "건";
+        for (const b of data) {
+          const li = document.createElement("li");
+          li.textContent = b.title + " / " + (b.authors.join(", ") || "저자 미상")
+            + " / " + (b.published_date || "발행일 미상");
+          list.appendChild(li);
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
