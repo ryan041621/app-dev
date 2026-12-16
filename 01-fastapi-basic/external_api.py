@@ -1,4 +1,3 @@
-
 import httpx
 from schemas import WeatherResponse, ExternalBook
 

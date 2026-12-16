@@ -46,6 +46,29 @@ class BookResponse(BookCreate):
     id: int = Field(description="도서 ID", examples=[3])
 
 
+class BookUpdate(BaseModel):
+    title: str | None = Field(default=None, min_length=1, max_length=100)
+    author: str | None = Field(default=None, min_length=1, max_length=50)
+    year: int | None = Field(default=None, ge=1900, le=2100)
+    tags: list[str] | None = None
+    publisher: Publisher | None = None
+
+    @field_validator("title", "author", "year", "tags")
+    @classmethod
+    def reject_null(cls, v):
+        if v is None:
+            raise ValueError("이 필드는 null로 비울 수 없습니다")
+        return v
+
+    @field_validator("title")
+    @classmethod
+    def strip_title(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError("제목은 공백일 수 없습니다")
+        return v
+
+
 class ReviewCreate(BaseModel):
     book_id: int = Field(description="리뷰 대상 도서 ID", examples=[3])
     rating: int = Field(ge=1, le=5, description="도서 평점", examples=[5])

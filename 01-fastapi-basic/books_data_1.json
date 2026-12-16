@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "title": "모두의AI실험실3",
+    "author": "김철수",
+    "year": 2021
+  },
+  {
+    "id": 2,
+    "title": "처음 시작하는 FastAPI",
+    "author": "빌 루바노빅2",
+    "year": 2024,
+    "tags": [
+      "python",
+      "web"
+    ],
+    "publisher": null
+  },
+  {
+    "id": 3,
+    "title": "파이썬 웹개발",
+    "author": "김철수",
+    "year": 2022
+  },
+  {
+    "id": 5,
+    "title": "처음 시작하는 FastAPI",
+    "author": "빌빌 루바노빅",
+    "year": 2024,
+    "tags": [
+      "python",
+      "web"
+    ],
+    "publisher": null
+  },
+  {
+    "id": 6,
+    "title": "처음 시작하는 LLM",
+    "author": "빌 루바노빅",
+    "year": 2024,
+    "tags": [
+      "python",
+      "web"
+    ],
+    "publisher": null
+  },
+  {
+    "id": 7,
+    "title": "파이썬만세_1797319433093",
+    "author": "string",
+    "year": 1966,
+    "tags": [
+      "파이썬",
+      "만세"
+    ],
+    "publisher": null
+  },
+  {
+    "id": 8,
+    "title": "파이썬만세_1797320391189",
+    "author": "string",
+    "year": 1966,
+    "tags": [
+      "파이썬",
+      "만세"
+    ],
+    "publisher": null
+  },
+  {
+    "id": 9,
+    "title": "파이썬만세_1797320584462",
+    "author": "string",
+    "year": 1966,
+    "tags": [
+      "파이썬",
+      "만세"
+    ],
+    "publisher": null
+  }
+]
